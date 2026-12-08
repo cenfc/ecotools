@@ -1,13 +1,27 @@
 # NEWS - ecotools
 
+## 0.1.7 - 2026-12-08
+### Ajouts
+- `formatage.liste` : 
+  * ajout/précision d'exemples
+  * ajout de tests unitaires
+  * implémentation de `formatage_parametre`
+  * implémentation de `format`, qui permet de générer la liste dans différents formats de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})
+
 ## 0.1.6 - 2026-11-27
 ### Ajouts
 - `chronique.compensation.barometrie` : 
   * ajout de tests de vérifications
   * création d'une colonne potentiellement manquante
+- `formatage.liste` : 
+  * ajout/précision d'exemples
+  * ajout de tests unitaires
+  * implémentation de `formatage_parametre`
+  * implémentation de `format`, qui permet de générer la liste dans différents formats de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})
 
 ### Modifications
 - `chronique.ouverture` : suppression de la dépendance à `adresse.switch`
+- `BDD.connexion` : modification d'exemples
 
 ## 0.1.5 - 2026-11-26
 ### Corrections

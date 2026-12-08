@@ -12,8 +12,8 @@
 #' @export
 #' @examples
 #' bd_w <- BDD.connexion(dbname, hote, port, utilisateur, motdepasse)
-#' bd_w <- BDD.connexion(dbname, hote, port, ecotools::session_utilisateur(), motdepasse)
-#' bd_w <- BDD.connexion(dbname, hote, port, ecotools::session_utilisateur(), keyring::key_get(dbname, ecotools::session_utilisateur()))
+#' bd_w <- BDD.connexion(dbname, hote, port, session_utilisateur(), motdepasse)
+#' bd_w <- BDD.connexion(dbname, hote, port, session_utilisateur(), keyring::key_get(dbname, session_utilisateur()))
 
 BDD.connexion <- function(
     dbname = NA_character_,

@@ -4,18 +4,26 @@
 \alias{formatage.liste}
 \title{Reformatage sous forme d'une liste propre de valeurs}
 \usage{
-formatage.liste(data, colonne = NA_character_)
+formatage.liste(
+  data,
+  colonne = NA_character_,
+  format = c("tableau", "liste_alph", "liste_alph_n", "liste_decroiss",
+    "liste_decroiss_n")
+)
 }
 \arguments{
 \item{data}{Jeu de données à traiter}
 
 \item{colonne}{Colonne à traiter}
+
+\item{format}{Format de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})}
 }
 \description{
 Reformate les valeurs d'une colonne sous la forme d'une liste propre
 }
 \examples{
-data \%>\% formatage.liste(colonne)
+data \%>\% formatage.liste("colonne")
+starwars \%>\% formatage.liste("name")
 stations_exemple \%>\% formatage.liste("chsta_mo")
 }
 \keyword{donnees}

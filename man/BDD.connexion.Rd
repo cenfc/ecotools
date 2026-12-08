@@ -28,6 +28,6 @@ Cette fonction permet de charger la connexion vers une base de données
 }
 \examples{
 bd_w <- BDD.connexion(dbname, hote, port, utilisateur, motdepasse)
-bd_w <- BDD.connexion(dbname, hote, port, ecotools::session_utilisateur(), motdepasse)
-bd_w <- BDD.connexion(dbname, hote, port, ecotools::session_utilisateur(), keyring::key_get(dbname, ecotools::session_utilisateur()))
+bd_w <- BDD.connexion(dbname, hote, port, session_utilisateur(), motdepasse)
+bd_w <- BDD.connexion(dbname, hote, port, session_utilisateur(), keyring::key_get(dbname, session_utilisateur()))
 }

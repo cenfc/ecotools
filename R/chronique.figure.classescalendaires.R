@@ -43,7 +43,7 @@ chronique.figure.classescalendaires <- function(
   )
 {
   
-  ## Évaluation des choix
+  #### Évaluation des choix ####
   typemesure <- match.arg(typemesure)
   classe_variable <- match.arg(classe_variable)
   
