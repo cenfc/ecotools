@@ -1,5 +1,9 @@
 # NEWS - ecotools
 
+## 0.1.8 - 2026-12-11
+### Ajouts
+- `session_os` : création
+
 ## 0.1.7 - 2026-12-08
 ### Ajouts
 - `formatage.liste` : 
