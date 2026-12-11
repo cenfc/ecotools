@@ -4,21 +4,21 @@
 #' @name formatage.liste
 #' @param data Jeu de données à traiter
 #' @param colonne Colonne à traiter
-#' @param format Format de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})
+#' @param format Format de sortie : sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n} - par défaut), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n}), sous forme d'un tableau (\code{tableau})
 #' @keywords donnees
 #' @import glue
-#' @import rlang
 #' @import tidyverse
 #' @export
 #' @examples
 #' data %>% formatage.liste("colonne")
 #' starwars %>% formatage.liste("name")
+#' starwars %>% names() %>% formatage.liste()
 #' stations_exemple %>% formatage.liste("chsta_mo")
 
 formatage.liste <- function(
     data,
     colonne = NA_character_,
-    format = c("tableau", "liste_alph", "liste_alph_n", "liste_decroiss", "liste_decroiss_n"))
+    format = c("liste_alph_n", "liste_alph", "liste_decroiss", "liste_decroiss_n", "tableau"))
   {
   
   #### Évaluation des choix ####

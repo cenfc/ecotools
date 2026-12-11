@@ -7,8 +7,8 @@
 formatage.liste(
   data,
   colonne = NA_character_,
-  format = c("tableau", "liste_alph", "liste_alph_n", "liste_decroiss",
-    "liste_decroiss_n")
+  format = c("liste_alph_n", "liste_alph", "liste_decroiss", "liste_decroiss_n",
+    "tableau")
 )
 }
 \arguments{
@@ -16,7 +16,7 @@ formatage.liste(
 
 \item{colonne}{Colonne à traiter}
 
-\item{format}{Format de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})}
+\item{format}{Format de sortie : sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n} - par défaut), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n}), sous forme d'un tableau (\code{tableau})}
 }
 \description{
 Reformate les valeurs d'une colonne sous la forme d'une liste propre
@@ -24,6 +24,7 @@ Reformate les valeurs d'une colonne sous la forme d'une liste propre
 \examples{
 data \%>\% formatage.liste("colonne")
 starwars \%>\% formatage.liste("name")
+starwars \%>\% names() \%>\% formatage.liste()
 stations_exemple \%>\% formatage.liste("chsta_mo")
 }
 \keyword{donnees}

@@ -6,7 +6,7 @@
   * ajout/précision d'exemples
   * ajout de tests unitaires
   * implémentation de `formatage_parametre`
-  * implémentation de `format`, qui permet de générer la liste dans différents formats de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n})
+  * implémentation de `format`, qui permet de générer la liste dans différents formats de sortie : sous forme d'un tableau (\code{tableau} -par défaut), sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n}), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n}) - Close #158
 
 ## 0.1.6 - 2026-11-27
 ### Ajouts
