@@ -38,10 +38,12 @@ df_duplication <- function(data,
     filter(.data[[champ]] == valeur_source)
   
   #### Vérification ####
-  if(lignes_a_dupliquer %>% nrow() == 0) stop("Pas de ligne correspondante")
+  if(lignes_a_dupliquer %>% nrow() == 0) message("Pas de ligne correspondante")
   if(lignes_a_dupliquer %>% nrow() > 1) message("Plusieurs lignes correspondantes")
   
   #### Calcul ####
+  if(lignes_a_dupliquer %>% nrow() == 0){data_modif <- data}
+  if(lignes_a_dupliquer %>% nrow() > 0){
   position <- min(lignes_a_dupliquer$position)
   
   lignes_a_dupliquer_modif <- 
@@ -52,9 +54,10 @@ df_duplication <- function(data,
   
   data_modif <-
     data %>% 
-    add_row(lignes_a_dupliquer_modif, .after = position) %>% 
-    rowid_to_column("position") #%>%
+    add_row(lignes_a_dupliquer_modif, .after = position) # %>% 
+    # rowid_to_column("position") %>% # outil temporaire de vérification
     # filter(.data[[champ]] %in% c(valeur_source, valeur_cible)) # outil temporaire de vérification
+  }
 
   #### Sortie ####
   return(data_modif)
