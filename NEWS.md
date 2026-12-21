@@ -1,5 +1,14 @@
 # NEWS - ecotools
 
+## 0.1.10 - 2026-12-21
+### Ajouts
+- `df_comparaison_lignes` : création
+- `geom_intersection` : création, sur le modèle de `geom_intersection_postgis` mais afin de réaliser des calculs à partir d'objets utilisés dans R
+
+## 0.1.9 - 2026-12-16
+### Ajouts
+- `df_duplication` : création
+
 ## 0.1.8 - 2026-12-11
 ### Ajouts
 - `session_os` : création
