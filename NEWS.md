@@ -1,5 +1,15 @@
 # NEWS - ecotools
 
+## 0.1.11 - 2026-12-21
+### Ajouts
+- `sig_geom_difference` : création
+
+### Modification
+- `sig_geom_intersection` : 
+  * renommage de `geom_intersection` car le piping est détecté comme au sein d'un ggplot, donc utilisation d'un `+` au lieu d'un `%>%`
+  * ajout de tests de cohérence
+  * refactoring d'allègement, afin de mieux gérer les auto-couples (une même matrice l'une sur l'autre, pour évaluer les intersections entre objets d'une même couche)
+
 ## 0.1.10 - 2026-12-21
 ### Ajouts
 - `df_comparaison_lignes` : création

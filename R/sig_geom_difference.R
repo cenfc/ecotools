@@ -1,42 +1,46 @@
-#' Intersection des objets de deux couches
+#' Différence des objets de deux couches
 #'
-#' Cette fonction permet de rechercher les éventuelles intersections des objets de deux couches (hors base de données PostGIS)
-#' @name geom_intersection
-#' @param table_1 Nom de la table 1 concernée, sans le schéma
+#' Cette fonction permet de découper les éventuelles intersections des objets de deux couches (hors base de données PostGIS)
+#' @name sig_geom_difference
+#' @param table_1 Nom de la table 1 concernée, qui sera la table de référence
 #' @param champ_1 Nom du champ concerné dans la table 1
-#' @param table_2 Nom de la table 2 concernée, sans le schéma
+#' @param table_2 Nom de la table 2 concernée, qui sera la table à découper
 #' @param champ_2 Nom du champ concerné dans la table 2
-#' @param tol_ratio Part minimale de la géométrie dans l'autre (\code{0.99} par défaut)
-#' @param tol_dist Dépassement maximal autorisé (unités du SRID) (\code{2} par défaut)
 #' @keywords cartographie
 #' @import glue
 #' @import rlang
 #' @import sf
 #' @export
 #' @examples
-#' geom_intersection("secteur_apphn", "numero_ps", "bfc_pelouses_sigogne", "code_ps")
+#' sig_geom_difference("secteur_apphn", "numero_ps", "bfc_pelouses_sigogne", "code_ps")
 #' 
 
-geom_intersection <- function(
+sig_geom_difference <- function(
     table_1 = NA_character_,
     champ_1 = NA_character_,
     table_2 = NA_character_,
-    champ_2 = NA_character_,
-    tol_ratio = 0.99,
-    tol_dist = 2
+    champ_2 = NA_character_
 )
 {
   #### Évaluation des choix ####
   # base <- match.arg(base)
   
   #### Test de cohérence ####
+  stopifnot(
+    inherits(table_1, "sf"), inherits(table_2, "sf"),
+    champ_1 %in% names(table_1), champ_2 %in% names(table_2)
+  )
+  
   # if(is.na(formatage_parametre(table_1)) == TRUE) stop("Un nom de table_1 non vide doit être fourni")
   if(is.na(formatage_parametre(champ_1)) == TRUE) stop("Un nom de champ_1 non vide doit être fourni")
   # if(is.na(formatage_parametre(table_2)) == TRUE) stop("Un nom de table_2 non vide doit être fourni")
   if(is.na(formatage_parametre(champ_2)) == TRUE) stop("Un nom de champ_2 non vide doit être fourni")
   if(is.na(formatage_parametre(tol_ratio)) == TRUE) stop("Une valeur de tol_ratio non vide doit être fournie")
   if(is.na(formatage_parametre(tol_dist)) == TRUE) stop("Une valeur de tol_dist non vide doit être fournie")
-  if(sf::st_crs(table_1) != sf::st_crs(table_2)) stop("Les deux tables n'ont pas le même SRID")
+  if (st_crs(table_1) != st_crs(table_2)) {
+    message("SCR différents : table_1 reprojetée dans le SCR de table_2")
+    table_1 <- table_1 %>% st_transform(st_crs(table_2))
+  }
   crs <- sf::st_crs(table_1)
   
   #### Calculs ####
