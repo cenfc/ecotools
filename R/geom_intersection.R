@@ -27,7 +27,7 @@ geom_intersection <- function(
 )
 {
   #### Évaluation des choix ####
-  base <- match.arg(base)
+  # base <- match.arg(base)
   
   #### Test de cohérence ####
   # if(is.na(formatage_parametre(table_1)) == TRUE) stop("Un nom de table_1 non vide doit être fourni")
