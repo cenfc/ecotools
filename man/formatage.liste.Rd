@@ -8,7 +8,8 @@ formatage.liste(
   data,
   colonne = NA_character_,
   format = c("liste_alph_n", "liste_alph", "liste_decroiss", "liste_decroiss_n",
-    "tableau")
+    "aléatoire", "tableau"),
+  n_max = 250
 )
 }
 \arguments{
@@ -16,7 +17,9 @@ formatage.liste(
 
 \item{colonne}{Colonne à traiter}
 
-\item{format}{Format de sortie : sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n} - par défaut), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n}), sous forme d'un tableau (\code{tableau})}
+\item{format}{Format de sortie : sous forme d'une liste alphabétique simple (\code{liste_alph}) ou avec les effectifs (\code{liste_alph_n} - par défaut), sous forme d'une liste triée de manière décroissante simple (\code{liste_decroiss}) ou avec les effectifs (\code{liste_decroiss_n}), \code{aléatoire}, ou sous forme d'un tableau (\code{tableau})}
+
+\item{n_max}{Nombre maximal de valeurs affichées (\code{250} par défaut)}
 }
 \description{
 Reformate les valeurs d'une colonne sous la forme d'une liste propre

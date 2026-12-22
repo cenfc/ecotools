@@ -1,5 +1,18 @@
 # NEWS - ecotools
 
+## 0.1.12 - 2026-12-22
+### Ajouts
+- `df_doublons` : création
+- `formatage.liste` : 
+  * ajout d'un paramètre `n_max`
+  * ajout d'un `format` `aléatoire`
+
+### Modification
+- `df_comparaison_lignes` : meilleure gestion des cas spatiaux lourds avec intégration de `df_doublons`
+- `formatage.liste` : 
+  * meilleure gestion des cas avec présence de `NA`
+  * meilleure gestion des cas spatiaux
+
 ## 0.1.11 - 2026-12-21
 ### Ajouts
 - `sig_geom_difference` : création

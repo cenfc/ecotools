@@ -50,18 +50,22 @@ df_comparaison_lignes <- function(
     table_2 %>% 
     filter_out(.data[[champ_2]] %in% table_1[[champ_1]])
   
+  table_1_n <- table_1 %>% st_drop_geometry() %>% nrow()
+  table_2_n <- table_2 %>% st_drop_geometry() %>% nrow()
   lignes_manquantes_sens_1_n <- lignes_manquantes_sens_1 %>% nrow()
   lignes_manquantes_sens_2_n <- lignes_manquantes_sens_2 %>% nrow()
-  lignes_dupliquees_1 <- table_1 %>% count(across(all_of(champ_1))) %>% filter(n > 1)
-  lignes_dupliquees_2 <- table_2 %>% count(across(all_of(champ_2))) %>% filter(n > 1)
-  lignes_dupliquees_1_n <- lignes_dupliquees_1 %>% st_drop_geometry() %>% summarise(total = sum(n)) %>% pull(total)
-  lignes_dupliquees_2_n <- lignes_dupliquees_2 %>% st_drop_geometry() %>% summarise(total = sum(n)) %>% pull(total)
-  if(lignes_manquantes_sens_1_n == 0) cli_alert_info("Absence de lignes de table_1 (/{table_1 %>% nrow()}) absentes de table_2 (/{table_2 %>% nrow()})")
-  if(lignes_manquantes_sens_1_n != 0) cli_alert_warning("Présence de {lignes_manquantes_sens_1_n}/{table_1 %>% nrow()} lignes dans table_1 absentes de table_2 : {formatage.liste(lignes_manquantes_sens_1, champ_1, 'liste_alph')}")
-  if(lignes_manquantes_sens_2_n == 0) cli_alert_info("Absence de lignes de table_2 (/{table_2 %>% nrow()}) absentes de table_1 (/{table_1 %>% nrow()})")
-  if(lignes_manquantes_sens_2_n != 0) cli_alert_warning("Présence de {lignes_manquantes_sens_2_n}/{table_2 %>% nrow()} lignes dans table_2 absentes de table_1 : {formatage.liste(lignes_manquantes_sens_2, champ_2, 'liste_alph')}")
-  if(lignes_dupliquees_1_n != 0) cli_alert_warning("Présence de {lignes_dupliquees_1_n}/{table_1 %>% nrow()} lignes dupliquées dans table_1 : {formatage.liste(lignes_dupliquees_1 %>% distinct(across(all_of(champ_1))) %>% pull(1), champ_1, 'liste_alph')}")
-  if(lignes_dupliquees_2_n != 0) cli_alert_warning("Présence de {lignes_dupliquees_2_n}/{table_2 %>% nrow()} lignes dupliquées dans table_2 : {formatage.liste(lignes_dupliquees_2 %>% distinct(across(all_of(champ_2))) %>% pull(1), champ_2, 'liste_alph')}")
+  lignes_dupliquees_1 <- table_1 %>% df_doublons(champ_1)
+  lignes_dupliquees_2 <- table_2 %>% df_doublons(champ_2)
+  lignes_dupliquees_1_n <- lignes_dupliquees_1 %>% st_drop_geometry() %>% count() %>% pull(n)
+  lignes_dupliquees_2_n <- lignes_dupliquees_2 %>% st_drop_geometry() %>% count() %>% pull(n)
+  if(lignes_manquantes_sens_1_n == 0) cli_alert_info("Absence de lignes de table_1 (/{table_1_n}) absentes de table_2 (/{table_2_n})")
+  if(lignes_manquantes_sens_1_n != 0 & lignes_manquantes_sens_1_n <= 250) cli_alert_warning("Présence de {lignes_manquantes_sens_1_n}/{table_1_n} lignes dans table_1 absentes de table_2 : {formatage.liste(lignes_manquantes_sens_1, champ_1, 'liste_alph')}")
+  if(lignes_manquantes_sens_1_n != 0 & lignes_manquantes_sens_1_n > 250) cli_alert_warning("Présence de {lignes_manquantes_sens_1_n}/{table_1_n} lignes dans table_1 absentes de table_2 : {formatage.liste(lignes_manquantes_sens_1, champ_1, 'aléatoire')}")
+  if(lignes_manquantes_sens_2_n == 0) cli_alert_info("Absence de lignes de table_2 (/{table_2_n}) absentes de table_1 (/{table_1_n})")
+  if(lignes_manquantes_sens_2_n != 0 & lignes_manquantes_sens_1_n <= 250) cli_alert_warning("Présence de {lignes_manquantes_sens_2_n}/{table_2_n} lignes dans table_2 absentes de table_1 : {formatage.liste(lignes_manquantes_sens_2, champ_2, 'liste_alph')}")
+  if(lignes_manquantes_sens_2_n != 0 & lignes_manquantes_sens_1_n > 250) cli_alert_warning("Présence de {lignes_manquantes_sens_2_n}/{table_2_n} lignes dans table_2 absentes de table_1 : {formatage.liste(lignes_manquantes_sens_2, champ_2, 'aléatoire')}")
+  if(lignes_dupliquees_1_n != 0) cli_alert_warning("Présence de {lignes_dupliquees_1_n}/{table_1_n} lignes dupliquées dans table_1 : {formatage.liste(lignes_dupliquees_1 %>% distinct(across(all_of(champ_1))) %>% pull(1), champ_1, 'liste_alph')}")
+  if(lignes_dupliquees_2_n != 0) cli_alert_warning("Présence de {lignes_dupliquees_2_n}/{table_2_n} lignes dupliquées dans table_2 : {formatage.liste(lignes_dupliquees_2 %>% distinct(across(all_of(champ_2))) %>% pull(1), champ_2, 'liste_alph')}")
 
   #### Mise en forme ####
   if(lignes_manquantes_sens_1_n != 0 & lignes_manquantes_sens_2_n == 0) data_modif <- lignes_manquantes_sens_1
