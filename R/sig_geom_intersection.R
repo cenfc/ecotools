@@ -12,6 +12,7 @@
 #' @import glue
 #' @import rlang
 #' @import sf
+#' @importFrom purrr keep map pluck
 #' @export
 #' @examples
 #' sig_geom_intersection("secteur_apphn", "numero_ps", "bfc_pelouses_sigogne", "code_ps")
@@ -82,12 +83,27 @@ sig_geom_intersection <- function(
   geom_inter <- sf::st_intersection(ga, gb, by_element = TRUE)
   
   ##### Réduction des GEOMETRYCOLLECTION à leurs seuls polygones #####
+  # Traitement élément par élément : une géométrie en entrée => une géométrie en sortie
+  extraire_polygones <- function(g) {
+    polygones <- 
+      g %>%
+      purrr::keep(~ inherits(.x, c("POLYGON", "MULTIPOLYGON")))
+    
+    if (length(polygones) == 0) return(sf::st_multipolygon())
+    
+    polygones %>%
+      sf::st_sfc() %>%
+      sf::st_union() %>%
+      sf::st_cast("MULTIPOLYGON") %>%
+      purrr::pluck(1)
+  }
+  
   est_collection <- sf::st_geometry_type(geom_inter) == "GEOMETRYCOLLECTION"
   if (any(est_collection)) {
-    geom_inter[est_collection] <- geom_inter[est_collection] %>%
-      sf::st_as_sf() %>%
-      sf::st_collection_extract(type = "POLYGON") %>%
-      sf::st_geometry()
+    geom_inter[est_collection] <- 
+      geom_inter[est_collection] %>%
+      purrr::map(extraire_polygones) %>%
+      sf::st_sfc(crs = crs)
   }
   
   ##### Écartement des intersections sans polygone (lignes, points, vides) #####

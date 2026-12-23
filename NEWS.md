@@ -1,5 +1,20 @@
 # NEWS - ecotools
 
+## 0.1.13 - 2026-12-23
+### Ajouts
+- `df_comparaison_lignes` : 
+  * ajout d'un paramètre `n_max`
+  * ajout du calcul des lignes communes entre les deux jeux de données
+- `SIG.export` : 
+  * ajout d'un format de sortie `rds` (close #154)
+  * refactoring
+
+### Modifications
+- `formatage.liste` : correction de coquilles
+
+### Corrections
+- `sig_geom_intersection` : correctif d'un souci pouvant entraîner un décalage entre les lignes
+
 ## 0.1.12 - 2026-12-22
 ### Ajouts
 - `df_doublons` : création

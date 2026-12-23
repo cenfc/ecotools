@@ -5,12 +5,13 @@
 \title{Export de données en shp}
 \usage{
 SIG.export(
-  data = Stations,
+  data = stations,
   nomfichier = glue("{today()}_Export_stations"),
   shp = TRUE,
-  kml = TRUE,
+  kml = FALSE,
   geojson = TRUE,
-  excel = TRUE
+  excel = TRUE,
+  rds = FALSE
 )
 }
 \arguments{
@@ -18,23 +19,24 @@ SIG.export(
 
 \item{nomfichier}{Nom du fichier de sortie}
 
-\item{shp}{Export au format shapefile (\code{true} par défaut)}
+\item{shp}{Export au format shapefile (\code{TRUE} par défaut)}
 
-\item{kml}{Export au format kml (\code{true} par défaut)}
+\item{kml}{Export au format kml (\code{FALSE} par défaut)}
 
-\item{geojson}{Export au format geojson (\code{true} par défaut)}
+\item{geojson}{Export au format geojson (\code{TRUE} par défaut)}
 
-\item{excel}{Export au format excel (\code{true} par défaut)}
+\item{excel}{Export au format excel (\code{TRUE} par défaut)}
+
+\item{rds}{Export au format rds (\code{FALSE} par défaut)}
 }
 \description{
 Cette fonction permet d'exporter un dataframe (avec deux colonnes X et Y) ou un sf en Lambert 93 dans un shapefile/geojson/kml/excel
 }
 \examples{
-SIG.export(Stations, glue("{today()}_Export_stations"))
-Stations \%>\% SIG.export("Stations", shp = F, kml = F, excel = F)
-Resultats \%>\% SIG.export(glue("{today()}_Suivi_MI_BV_Bienne"), shp = F, kml = F, excel = F)
-Stations \%>\% SIG.export(glue("{today()}_{str_replace_all(titre, ' ', '_')}"))
-DataToAdd \%>\% st_as_sf(coords = c("XLong", "YLat"), crs = 4269) \%>\% st_transform(2154) \%>\% SIG.export("GCL_Bathy_points_bruts")
+SIG.export(stations, glue("{today()}_Export_stations"))
+stations \%>\% SIG.export("stations", shp = F, kml = F, excel = F)
+resultats \%>\% SIG.export(glue("{today()}_Suivi_MI_BV_Bienne"), shp = F, kml = F, excel = F)
+stations \%>\% SIG.export(glue("{today()}_{str_replace_all(titre, ' ', '_')}"))
+data_to_add \%>\% st_as_sf(coords = c("XLong", "YLat"), crs = 4269) \%>\% st_transform(2154) \%>\% SIG.export("GCL_Bathy_points_bruts")
 }
-\keyword{poissons}
 \keyword{stations}

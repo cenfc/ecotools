@@ -191,3 +191,8 @@ importFrom(dplyr,
   summarise,
   union
 )
+importFrom(purrr,
+  keep,
+  map,
+  pluck
+)

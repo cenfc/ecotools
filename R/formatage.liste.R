@@ -97,7 +97,9 @@ formatage.liste <- function(
     if(data_v2 %>% nrow() == 0) liste <- glue("aucun identifiant disponible dans la colonne {colonne} : uniquement des NA")
   }
   
-  if(data %>% nrow() > n_max) message(glue("Attention, seules les {n_max} premières valeurs sont affichées (total de {data %>% nrow()})"))
+  if(data %>% nrow() > n_max & format %in% c("liste_alph", "liste_alph_n")) message(glue("Attention, seules les {n_max} premières valeurs sont affichées de manière alphabétique (total de {data %>% nrow()}) :"))
+  if(data %>% nrow() > n_max & format %in% c("liste_decroiss", "liste_decroiss_n")) message(glue("Attention, seules les {n_max} premières valeurs sont affichées de manière décroissante (total de {data %>% nrow()}) :"))
+  if(data %>% nrow() > n_max & format %in% c("aléatoire")) message(glue("Attention, seules les {n_max} premières valeurs sont affichées de manière aléatoire (total de {data %>% nrow()}) :"))
     
   #### Sortie ####
   return(liste)

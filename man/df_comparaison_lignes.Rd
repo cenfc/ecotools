@@ -8,7 +8,8 @@ df_comparaison_lignes(
   table_1 = NA_character_,
   champ_1 = NA_character_,
   table_2 = NA_character_,
-  champ_2 = NA_character_
+  champ_2 = NA_character_,
+  n_max = 250
 )
 }
 \arguments{
@@ -17,6 +18,8 @@ df_comparaison_lignes(
 \item{table_2}{Nom de la table 2 concernée, sans le schéma}
 
 \item{champ_2}{Nom du champ concerné dans le jeu de données 2}
+
+\item{n_max}{Nombre maximal de valeurs affichées (\code{250} par défaut)}
 
 \item{data_1}{Jeu de données 1 à comparer}
 
