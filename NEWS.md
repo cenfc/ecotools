@@ -1,5 +1,14 @@
 # NEWS - ecotools
 
+## 0.1.14 - 2026-12-23
+### Modifications
+- `df_comparaison_lignes` : 
+  * implémentation plus complète du paramètre `n_max`
+  * intégration du calcul de `NA`
+  * correctif de tests de cohérence
+  * affichage du nombre total de valeurs distinctes (`table_1_distinct_n`) plutôt que de lignes (`table_1_n`) dans les rappels
+  * refactoring en modules individuels `na_dans_1`, `na_dans_2`, `doublons_dans_1`, `doublons_dans_2`, `communs`, `lignes_de_1_absentes_de_2` et `lignes_de_2_absentes_de_1`
+
 ## 0.1.13 - 2026-12-23
 ### Ajouts
 - `df_comparaison_lignes` : 

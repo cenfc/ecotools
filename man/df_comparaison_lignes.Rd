@@ -9,7 +9,14 @@ df_comparaison_lignes(
   champ_1 = NA_character_,
   table_2 = NA_character_,
   champ_2 = NA_character_,
-  n_max = 250
+  n_max = 250,
+  na_dans_1 = TRUE,
+  na_dans_2 = TRUE,
+  doublons_dans_1 = TRUE,
+  doublons_dans_2 = TRUE,
+  communs = TRUE,
+  lignes_de_1_absentes_de_2 = TRUE,
+  lignes_de_2_absentes_de_1 = TRUE
 )
 }
 \arguments{
@@ -20,6 +27,20 @@ df_comparaison_lignes(
 \item{champ_2}{Nom du champ concerné dans le jeu de données 2}
 
 \item{n_max}{Nombre maximal de valeurs affichées (\code{250} par défaut)}
+
+\item{na_dans_1}{Lignes contenant des NA dans le champ du jeu de données 1}
+
+\item{na_dans_2}{Lignes contenant des NA dans le champ du jeu de données 2}
+
+\item{doublons_dans_1}{Lignes contenant des doublons dans le champ du jeu de données 1}
+
+\item{doublons_dans_2}{Lignes contenant des doublons dans le champ du jeu de données 2}
+
+\item{communs}{Lignes communes entre les 2 jeux de données pour les champs 1 et 2}
+
+\item{lignes_de_1_absentes_de_2}{Lignes présentes dans le jeu de données 1 et absentes du jeu de données 2}
+
+\item{lignes_de_2_absentes_de_1}{Lignes présentes dans le jeu de données 2 et absentes du jeu de données 1}
 
 \item{data_1}{Jeu de données 1 à comparer}
 
